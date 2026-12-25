@@ -1,0 +1,721 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Góc Ấm Của Duy Hùng — 30 Trang Tâm Sự</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['"Fraunces"', 'Georgia', 'serif'],
+            sans: ['"Be Vietnam Pro"', 'system-ui', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    :root {
+      --warm-bg: #1e130d;
+      --warm-card: rgba(38, 23, 16, 0.82);
+      --warm-border: rgba(254, 215, 170, 0.22);
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: radial-gradient(circle at 50% 0%, #3d2417 0%, #1c110c 58%, #100906 100%);
+      color: #fff7ed;
+      font-family: 'Be Vietnam Pro', system-ui, sans-serif;
+      overflow-x: hidden;
+    }
+    .warm-panel {
+      background: var(--warm-card);
+      backdrop-filter: blur(14px);
+      border: 1px solid var(--warm-border);
+    }
+    @keyframes floatCute {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-6px) rotate(0.8deg); }
+    }
+    @keyframes swaySoft {
+      0%, 100% { transform: translateX(0px); }
+      50% { transform: translateX(6px); }
+    }
+    @keyframes cheerPop {
+      0% { opacity: 0; transform: translateY(14px) scale(0.95); }
+      14% { opacity: 1; transform: translateY(0px) scale(1); }
+      84% { opacity: 1; transform: translateY(-4px) scale(1); }
+      100% { opacity: 0; transform: translateY(-16px) scale(0.96); }
+    }
+    @keyframes breathCircle {
+      0%, 100% { transform: scale(0.82); opacity: 0.72; }
+      40% { transform: scale(1.26); opacity: 1; }
+      70% { transform: scale(1.26); opacity: 0.92; }
+    }
+    @keyframes blinkCute {
+      0%, 92%, 100% { transform: scaleY(1); }
+      96% { transform: scaleY(0.1); }
+    }
+    @keyframes candleGlow {
+      0%, 100% { opacity: 0.75; transform: scale(1); }
+      50% { opacity: 1; transform: scale(1.08); }
+    }
+    .cute-float { animation: floatCute 3.2s ease-in-out infinite; }
+    .cute-sway { animation: swaySoft 4.2s ease-in-out infinite; }
+    .cheer-toast { animation: cheerPop 4.6s ease forwards; }
+    .breath-anim { animation: breathCircle 8s ease-in-out infinite; }
+    .eye-cute { animation: blinkCute 4.6s infinite; transform-box: fill-box; transform-origin: center; }
+    .candle-glow { animation: candleGlow 2.4s ease-in-out infinite; }
+    .scene-fade { animation: fadeInScene 0.45s ease both; }
+    @keyframes fadeInScene {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-thumb { background: rgba(251, 191, 36, 0.35); border-radius: 999px; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+  <!-- Subtle Toast -->
+  <div id="toast" class="fixed top-4 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 -translate-y-2 transition-all duration-300">
+    <div class="warm-panel px-4 py-2 rounded-full text-xs sm:text-sm text-amber-100 border border-amber-300/40 shadow-xl">
+      <span id="toastMsg"></span>
+    </div>
+  </div>
+
+  <!-- Top Bar -->
+  <header class="sticky top-0 z-30 warm-panel border-b border-amber-200/15">
+    <div class="max-w-6xl mx-auto px-3 sm:px-6 py-2.5 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <span class="w-8 h-8 rounded-xl bg-amber-400/20 border border-amber-300/40 flex items-center justify-center text-amber-200 shrink-0">🌕</span>
+        <div class="truncate">
+          <div class="font-display text-base sm:text-lg font-bold text-amber-100 truncate">Góc Ấm Của Duy Hùng</div>
+          <div class="text-[11px] text-amber-200/75 hidden sm:block">Trúc &amp; 3 người bạn luôn ở đây • 30 Trang</div>
+        </div>
+      </div>
+      <div class="flex items-center gap-1.5 sm:gap-2">
+        <button id="btnModeToggle" class="px-3 py-1.5 rounded-xl text-xs font-medium bg-amber-400/15 hover:bg-amber-400/25 border border-amber-300/35 text-amber-100 transition">
+          <span id="modeLabel">🏠 Phòng ấm</span>
+        </button>
+        <button id="btnCheerNow" class="px-3 py-1.5 rounded-xl text-xs font-medium bg-rose-400/15 hover:bg-rose-400/25 border border-rose-300/35 text-rose-100 transition">
+          💬 Cổ vũ
+        </button>
+        <button id="btnOpenToc" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-amber-300 text-stone-950 hover:brightness-105 transition">
+          ☰ <span id="pageBadge">1/30</span>
+        </button>
+      </div>
+    </div>
+    <div class="w-full h-1 bg-white/5">
+      <div id="progressBar" class="h-full bg-gradient-to-r from-amber-300 via-orange-300 to-rose-300 transition-all duration-500" style="width: 3.33%"></div>
+    </div>
+  </header>
+
+  <!-- TOC Drawer -->
+  <div id="tocBackdrop" class="fixed inset-0 z-40 bg-black/65 hidden"></div>
+  <aside id="tocDrawer" class="fixed top-0 right-0 z-50 h-full w-80 max-w-[90vw] warm-panel border-l border-amber-200/20 translate-x-full transition-transform duration-300 flex flex-col">
+    <div class="p-4 border-b border-amber-200/15 flex items-center justify-between">
+      <div>
+        <h2 class="font-display text-xl font-bold text-amber-100">Mục Lục 30 Trang</h2>
+        <p class="text-xs text-amber-200/70">Chuyển nhanh tới trang tâm sự</p>
+      </div>
+      <button id="btnCloseToc" class="w-8 h-8 rounded-lg bg-white/10 hover:bg-white/20">✕</button>
+    </div>
+    <div id="tocList" class="flex-1 overflow-y-auto p-3 space-y-1"></div>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="flex-1 max-w-6xl w-full mx-auto px-3 sm:px-6 py-4 sm:py-6 flex flex-col gap-4">
+    <!-- Interactive Room / Stargaze Stage -->
+    <section id="stageBox" class="relative w-full rounded-3xl overflow-hidden border border-amber-200/20 shadow-[0_24px_70px_rgba(0,0,0,0.6)] min-h-[390px] sm:min-h-[455px] flex flex-col justify-between">
+      <canvas id="skyCanvas" class="absolute inset-0 w-full h-full pointer-events-none z-10"></canvas>
+
+      <!-- Floating Online Cheer Bubbles -->
+      <div id="cheerLayer" class="absolute top-14 right-3 sm:right-6 z-20 flex flex-col items-end gap-2 pointer-events-none max-w-[270px]"></div>
+
+      <!-- Top Scene Info -->
+      <div class="relative z-20 p-3.5 sm:p-5 flex flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center gap-2 flex-wrap">
+          <span id="chapterPill" class="px-3 py-1 rounded-full text-[11px] font-semibold bg-amber-300/20 text-amber-100 border border-amber-300/35"></span>
+          <span id="settingPill" class="px-3 py-1 rounded-full text-[11px] bg-black/35 text-amber-100/90 border border-white/15"></span>
+        </div>
+        <span id="moodPill" class="px-3 py-1 rounded-full text-[11px] bg-rose-400/20 text-rose-100 border border-rose-300/30"></span>
+      </div>
+
+      <!-- ROOM VIEW (Warm room + Round Moon Window + 3 Friends + Table with Food + Trúc & Duy Hùng) -->
+      <div id="roomView" class="relative z-10 flex-1 flex flex-col justify-end px-2 sm:px-6 pb-3">
+        <!-- Warm Wall & Full Moon Window -->
+        <svg viewBox="0 0 1200 440" preserveAspectRatio="none" class="absolute inset-0 w-full h-full">
+          <defs>
+            <linearGradient id="wallGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#3b2217" />
+              <stop offset="100%" stop-color="#22130c" />
+            </linearGradient>
+            <radialGradient id="lampGlow" cx="50%" cy="22%" r="55%">
+              <stop offset="0%" stop-color="#fde68a" stop-opacity="0.34" />
+              <stop offset="100%" stop-color="#fde68a" stop-opacity="0" />
+            </radialGradient>
+            <radialGradient id="moonGrad" cx="40%" cy="40%" r="60%">
+              <stop offset="0%" stop-color="#fffbeb" />
+              <stop offset="100%" stop-color="#fde68a" />
+            </radialGradient>
+          </defs>
+          <rect width="1200" height="440" fill="url(#wallGrad)" />
+          <rect width="1200" height="440" fill="url(#lampGlow)" />
+
+          <!-- Round Window with Full Moon -->
+          <g transform="translate(600, 118)">
+            <circle r="86" fill="#0f1f3d" stroke="#d99b66" stroke-width="9" />
+            <circle cx="24" cy="-18" r="26" fill="url(#moonGrad)" opacity="0.96" />
+            <circle cx="24" cy="-18" r="38" fill="#fef08a" opacity="0.16" />
+            <line x1="-86" y1="0" x2="86" y2="0" stroke="#b87b4b" stroke-width="5" />
+            <line x1="0" y1="-86" x2="0" y2="86" stroke="#b87b4b" stroke-width="5" />
+          </g>
+
+          <!-- Fairy lights -->
+          <path d="M 40 34 Q 300 72 600 38 T 1160 36" stroke="#fcd34d" stroke-width="2" fill="none" opacity="0.55" />
+          <g fill="#fef08a" class="candle-glow">
+            <circle cx="150" cy="48" r="4" /><circle cx="270" cy="57" r="4" /><circle cx="400" cy="50" r="4" />
+            <circle cx="800" cy="50" r="4" /><circle cx="930" cy="57" r="4" /><circle cx="1050" cy="48" r="4" />
+          </g>
+
+          <!-- Warm wooden floor -->
+          <rect y="352" width="1200" height="88" fill="#2c170e" />
+          <line x1="0" y1="352" x2="1200" y2="352" stroke="#f59e0b" stroke-width="2" opacity="0.3" />
+        </svg>
+
+        <!-- Characters Row -->
+        <div class="relative z-10 grid grid-cols-5 items-end gap-1 sm:gap-3 pt-16">
+          <!-- Friend 1 -->
+          <div class="flex flex-col items-center cute-sway">
+            <svg viewBox="0 0 110 140" class="w-16 sm:w-24">
+              <ellipse cx="55" cy="112" rx="28" ry="26" fill="#4f46e5" />
+              <circle cx="55" cy="64" r="24" fill="#ffedd5" />
+              <path d="M 33 58 Q 55 30 77 58 Z" fill="#1e1b4b" />
+              <g class="eye-cute"><circle cx="47" cy="66" r="2.8" fill="#1e1b4b" /><circle cx="63" cy="66" r="2.8" fill="#1e1b4b" /></g>
+              <path d="M 49 75 Q 55 80 61 75" stroke="#9a3412" stroke-width="2.2" fill="none" stroke-linecap="round" />
+            </svg>
+            <span class="text-[10px] sm:text-xs px-2 py-0.5 rounded-full bg-indigo-950/80 border border-indigo-300/30 text-indigo-100">Minh (onl)</span>
+          </div>
+
+          <!-- Trúc (Female Lead, across from Duy Hùng) -->
+          <div class="flex flex-col items-center cute-float">
+            <div id="trucBubble" class="mb-1.5 px-2.5 py-1 rounded-2xl text-[11px] bg-rose-100 text-rose-950 font-medium shadow max-w-[165px] text-center"></div>
+            <svg viewBox="0 0 120 155" class="w-20 sm:w-28 md:w-32">
+              <path d="M 30 62 Q 25 112 34 142 L 86 142 Q 95 112 90 62 Z" fill="#4a1d2c" />
+              <ellipse cx="60" cy="122" rx="34" ry="30" fill="#fb7185" />
+              <path d="M 39 102 Q 60 116 81 102 L 77 113 Q 60 121 43 113 Z" fill="#fff1f2" />
+              <circle cx="60" cy="64" r="26" fill="#fff1e6" />
+              <path d="M 35 60 Q 60 28 85 60 Q 70 48 60 53 Q 50 48 35 60 Z" fill="#4a1d2c" />
+              <ellipse cx="45" cy="72" rx="4.5" ry="2.5" fill="#f43f5e" opacity="0.45" />
+              <ellipse cx="75" cy="72" rx="4.5" ry="2.5" fill="#f43f5e" opacity="0.45" />
+              <g class="eye-cute"><circle cx="50" cy="65" r="3.2" fill="#291219" /><circle cx="70" cy="65" r="3.2" fill="#291219" /></g>
+              <path d="M 52 76 Q 60 83 68 76" stroke="#9d174d" stroke-width="2.4" fill="none" stroke-linecap="round" />
+            </svg>
+            <span class="text-[10px] sm:text-xs px-2.5 py-0.5 rounded-full bg-rose-950/85 border border-rose-300/35 text-rose-100 font-medium">Trúc</span>
+          </div>
+
+          <!-- Friend 2 -->
+          <div class="flex flex-col items-center cute-sway" style="animation-delay: -1.4s;">
+            <svg viewBox="0 0 110 140" class="w-16 sm:w-24">
+              <ellipse cx="55" cy="112" rx="28" ry="26" fill="#0d9488" />
+              <circle cx="55" cy="64" r="24" fill="#ffedd5" />
+              <path d="M 33 58 Q 55 30 77 58 Z" fill="#134e4a" />
+              <g class="eye-cute"><circle cx="47" cy="66" r="2.8" fill="#134e4a" /><circle cx="63" cy="66" r="2.8" fill="#134e4a" /></g>
+              <path d="M 49 75 Q 55 80 61 75" stroke="#115e59" stroke-width="2.2" fill="none" stroke-linecap="round" />
+            </svg>
+            <span class="text-[10px] sm:text-xs px-2 py-0.5 rounded-full bg-teal-950/80 border border-teal-300/30 text-teal-100">Lan (onl)</span>
+          </div>
+
+          <!-- Duy Hùng (Male Lead) -->
+          <div class="flex flex-col items-center cute-float" style="animation-delay: -0.9s;">
+            <div id="hungBubble" class="mb-1.5 px-2.5 py-1 rounded-2xl text-[11px] bg-amber-100 text-stone-950 font-medium shadow max-w-[165px] text-center"></div>
+            <svg viewBox="0 0 120 155" class="w-20 sm:w-28 md:w-32">
+              <ellipse cx="60" cy="122" rx="35" ry="30" fill="#38bdf8" />
+              <path d="M 41 102 Q 60 116 79 102 L 76 113 Q 60 121 44 113 Z" fill="#fde68a" />
+              <circle cx="60" cy="64" r="26" fill="#ffedd5" />
+              <path d="M 34 60 Q 38 27 62 29 Q 86 30 86 60 Q 73 46 60 49 Q 47 46 34 60 Z" fill="#1c1917" />
+              <g class="eye-cute"><circle cx="50" cy="65" r="3.2" fill="#1c1917" /><circle cx="70" cy="65" r="3.2" fill="#1c1917" /></g>
+              <path id="hungMouth" d="M 52 77 Q 60 82 68 77" stroke="#78350f" stroke-width="2.4" fill="none" stroke-linecap="round" />
+            </svg>
+            <span class="text-[10px] sm:text-xs px-2.5 py-0.5 rounded-full bg-sky-950/85 border border-sky-300/35 text-sky-100 font-medium">Duy Hùng</span>
+          </div>
+
+          <!-- Friend 3 -->
+          <div class="flex flex-col items-center cute-sway" style="animation-delay: -2.5s;">
+            <svg viewBox="0 0 110 140" class="w-16 sm:w-24">
+              <ellipse cx="55" cy="112" rx="28" ry="26" fill="#d97706" />
+              <circle cx="55" cy="64" r="24" fill="#ffedd5" />
+              <path d="M 33 58 Q 55 30 77 58 Z" fill="#451a03" />
+              <g class="eye-cute"><circle cx="47" cy="66" r="2.8" fill="#451a03" /><circle cx="63" cy="66" r="2.8" fill="#451a03" /></g>
+              <path d="M 49 75 Q 55 80 61 75" stroke="#78350f" stroke-width="2.2" fill="none" stroke-linecap="round" />
+            </svg>
+            <span class="text-[10px] sm:text-xs px-2 py-0.5 rounded-full bg-amber-950/80 border border-amber-300/30 text-amber-100">Nam (onl)</span>
+          </div>
+        </div>
+
+        <!-- Warm Table With Food -->
+        <div class="relative z-20 mx-auto w-[92%] max-w-4xl rounded-2xl bg-gradient-to-b from-[#6b3a22] to-[#442212] border-t-4 border-amber-200/40 px-4 py-2.5 shadow-2xl flex flex-wrap items-center justify-around gap-2 text-xs sm:text-sm">
+          <span>🍜 Mì nóng</span>
+          <span>🥟 Há cảo</span>
+          <span>🍰 Bánh kem</span>
+          <span>🍵 Trà ấm</span>
+          <span id="candyBadge">🍬 Kẹo ngọt: <strong id="candyCount">0</strong></span>
+        </div>
+      </div>
+
+      <!-- STARGAZE VIEW (Outside sitting watching shooting stars, full moon & city) -->
+      <div id="starView" class="hidden relative z-10 flex-1 flex flex-col justify-end px-4 sm:px-8 pb-5">
+        <svg viewBox="0 0 1200 440" preserveAspectRatio="none" class="absolute inset-0 w-full h-full">
+          <defs>
+            <linearGradient id="nightSky" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#070d24" />
+              <stop offset="65%" stop-color="#172554" />
+              <stop offset="100%" stop-color="#312e81" />
+            </linearGradient>
+          </defs>
+          <rect width="1200" height="440" fill="url(#nightSky)" />
+          <!-- Full Moon -->
+          <circle cx="940" cy="96" r="52" fill="#fef9c3" />
+          <circle cx="940" cy="96" r="76" fill="#fef08a" opacity="0.18" />
+          <!-- City skyline -->
+          <g fill="#0f172a" opacity="0.92">
+            <rect x="30" y="255" width="70" height="190" /><rect x="112" y="220" width="84" height="225" />
+            <rect x="210" y="275" width="66" height="170" /><rect x="292" y="235" width="90" height="210" />
+            <rect x="402" y="268" width="74" height="177" /><rect x="730" y="242" width="88" height="203" />
+            <rect x="832" y="210" width="94" height="235" /><rect x="942" y="262" width="76" height="183" />
+            <rect x="1034" y="228" width="120" height="217" />
+          </g>
+          <!-- City lights -->
+          <g fill="#fde68a" opacity="0.7">
+            <rect x="130" y="245" width="8" height="8" /><rect x="150" y="265" width="8" height="8" />
+            <rect x="315" y="260" width="8" height="8" /><rect x="855" y="240" width="8" height="8" />
+            <rect x="880" y="270" width="8" height="8" /><rect x="1070" y="255" width="8" height="8" />
+          </g>
+          <!-- Rooftop / hill -->
+          <path d="M 0 365 Q 600 325 1200 365 L 1200 440 L 0 440 Z" fill="#1e1b4b" />
+        </svg>
+
+        <div class="relative z-10 flex items-end justify-center gap-6 sm:gap-12 pt-24">
+          <div class="flex flex-col items-center cute-float">
+            <svg viewBox="0 0 120 140" class="w-24 sm:w-32">
+              <ellipse cx="60" cy="112" rx="34" ry="26" fill="#fb7185" />
+              <circle cx="60" cy="64" r="25" fill="#fff1e6" />
+              <path d="M 36 60 Q 60 30 84 60 Z" fill="#4a1d2c" />
+              <g class="eye-cute"><circle cx="50" cy="66" r="3" fill="#291219" /><circle cx="70" cy="66" r="3" fill="#291219" /></g>
+              <path d="M 52 76 Q 60 82 68 76" stroke="#9d174d" stroke-width="2.2" fill="none" stroke-linecap="round" />
+            </svg>
+            <span class="text-xs px-3 py-0.5 rounded-full bg-rose-950/85 border border-rose-300/35 text-rose-100">Trúc</span>
+          </div>
+          <div class="flex flex-col items-center cute-float" style="animation-delay: -1.1s;">
+            <svg viewBox="0 0 120 140" class="w-24 sm:w-32">
+              <ellipse cx="60" cy="112" rx="34" ry="26" fill="#38bdf8" />
+              <circle cx="60" cy="64" r="25" fill="#ffedd5" />
+              <path d="M 35 60 Q 60 28 85 60 Z" fill="#1c1917" />
+              <g class="eye-cute"><circle cx="50" cy="66" r="3" fill="#1c1917" /><circle cx="70" cy="66" r="3" fill="#1c1917" /></g>
+              <path d="M 52 76 Q 60 81 68 76" stroke="#78350f" stroke-width="2.2" fill="none" stroke-linecap="round" />
+            </svg>
+            <span class="text-xs px-3 py-0.5 rounded-full bg-sky-950/85 border border-sky-300/35 text-sky-100">Duy Hùng</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Story + Interactive Controls Panel -->
+    <section class="warm-panel rounded-3xl p-4 sm:p-6 flex flex-col gap-5">
+      <div id="storyBox" class="scene-fade space-y-2.5">
+        <div class="flex flex-wrap items-baseline justify-between gap-2">
+          <h1 id="storyTitle" class="font-display text-2xl sm:text-3xl font-bold text-amber-100"></h1>
+          <span id="storySpeaker" class="text-xs sm:text-sm text-amber-300 font-medium"></span>
+        </div>
+        <p id="storyText" class="text-sm sm:text-base text-amber-50/95 leading-relaxed"></p>
+      </div>
+
+      <!-- Comfort & Care Bar -->
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+        <button id="btnBreathe" class="px-3 py-2.5 rounded-2xl text-xs sm:text-sm font-medium bg-sky-400/15 hover:bg-sky-400/25 border border-sky-300/35 text-sky-100 transition">
+          🌬️ Hít thở sâu
+        </button>
+        <button id="btnCry" class="px-3 py-2.5 rounded-2xl text-xs sm:text-sm font-medium bg-indigo-400/15 hover:bg-indigo-400/25 border border-indigo-300/35 text-indigo-100 transition">
+          💧 Cứ khóc đi, ở đây không có ai
+        </button>
+        <button id="btnCandy" class="px-3 py-2.5 rounded-2xl text-xs sm:text-sm font-medium bg-amber-400/15 hover:bg-amber-400/25 border border-amber-300/35 text-amber-100 transition">
+          🍬 Cho kẹo nè
+        </button>
+        <button id="btnGoOut" class="px-3 py-2.5 rounded-2xl text-xs sm:text-sm font-medium bg-emerald-400/15 hover:bg-emerald-400/25 border border-emerald-300/35 text-emerald-100 transition">
+          🌠 Đi chơi ngắm sao băng
+        </button>
+      </div>
+
+      <!-- Breathing Modal-like Inline Box -->
+      <div id="breathBox" class="hidden rounded-2xl bg-sky-950/55 border border-sky-300/30 p-4 flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div class="flex items-center gap-4">
+          <div class="w-14 h-14 rounded-full bg-sky-300/25 border border-sky-200/60 breath-anim flex items-center justify-center text-xs font-semibold text-sky-100">
+            Thở
+          </div>
+          <div>
+            <div class="text-sm font-semibold text-sky-100">Hít vào 4 giây • Giữ 2 giây • Thở ra 4 giây</div>
+            <div class="text-xs text-sky-200/80">Không cần giải quyết hết mọi thứ ngay lúc này, Hùng nhé.</div>
+          </div>
+        </div>
+        <button id="btnCloseBreath" class="px-3 py-1.5 rounded-xl text-xs bg-white/10 hover:bg-white/20">Đóng</button>
+      </div>
+
+      <!-- Unlimited Locked Letter Vault -->
+      <div class="rounded-2xl bg-black/30 border border-amber-200/25 p-4 sm:p-5 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="font-display text-xl font-bold text-amber-100">Hộp Thư Bí Mật Không Giới Hạn</h2>
+            <p class="text-xs text-amber-200/75">Buồn lúc nào cứ vào viết, đặt mật khẩu khóa lại. Đã lưu: <strong id="letterCount" class="text-amber-300">0</strong> lá thư</p>
+          </div>
+          <div class="inline-flex rounded-xl bg-white/5 p-1 border border-white/10">
+            <button id="tabWrite" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-amber-300 text-stone-950">Viết &amp; Khóa</button>
+            <button id="tabVault" class="px-3 py-1.5 rounded-lg text-xs font-semibold text-amber-100 hover:bg-white/10">Mở thư đã khóa</button>
+          </div>
+        </div>
+
+        <div id="writePanel" class="space-y-3">
+          <div class="grid sm:grid-cols-2 gap-3">
+            <input id="letterTitle" type="text" placeholder="Tiêu đề ngắn (vd: Hôm nay hơi mệt...)" class="px-3.5 py-2.5 rounded-xl bg-white/10 border border-white/15 text-sm text-white placeholder:text-amber-100/45 focus:outline-none focus:border-amber-300" />
+            <input id="letterPass" type="password" placeholder="Mật khẩu khóa lá thư này..." class="px-3.5 py-2.5 rounded-xl bg-white/10 border border-white/15 text-sm text-white placeholder:text-amber-100/45 focus:outline-none focus:border-amber-300" />
+          </div>
+          <textarea id="letterBody" rows="4" placeholder="Viết hết những gì đang làm ông overthinking đi..." class="w-full px-3.5 py-2.5 rounded-xl bg-white/10 border border-white/15 text-sm text-white placeholder:text-amber-100/45 focus:outline-none focus:border-amber-300"></textarea>
+          <button id="btnSealLetter" class="px-5 py-2.5 rounded-xl text-sm font-semibold bg-gradient-to-r from-amber-300 to-orange-300 text-stone-950 hover:brightness-105 transition">
+            🔒 Khóa &amp; Gửi Vào Hộp Thư
+          </button>
+        </div>
+
+        <div id="vaultPanel" class="hidden space-y-3">
+          <div class="flex flex-col sm:flex-row gap-2">
+            <input id="unlockPass" type="password" placeholder="Nhập mật khẩu để mở các lá thư đã khóa..." class="flex-1 px-3.5 py-2.5 rounded-xl bg-white/10 border border-white/15 text-sm text-white placeholder:text-amber-100/45 focus:outline-none focus:border-amber-300" />
+            <button id="btnUnlockAll" class="px-4 py-2.5 rounded-xl text-sm font-semibold bg-emerald-300 text-stone-950 hover:brightness-105 transition">
+              🔓 Mở khóa
+            </button>
+          </div>
+          <div id="vaultList" class="space-y-2.5"></div>
+        </div>
+      </div>
+
+      <!-- Pagination -->
+      <div class="pt-2 border-t border-white/10 flex items-center justify-between gap-3">
+        <button id="btnPrev" class="px-4 py-2.5 rounded-2xl text-sm font-medium bg-white/10 hover:bg-white/20 disabled:opacity-35 transition">← Trang trước</button>
+        <span id="pageLabel" class="text-xs sm:text-sm text-amber-200 font-medium">Trang 1 / 30</span>
+        <button id="btnNext" class="px-5 py-2.5 rounded-2xl text-sm font-semibold bg-amber-300 text-stone-950 hover:brightness-105 disabled:opacity-35 transition">Trang tiếp →</button>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const FORMSPREE_ENDPOINT = 'https://formspree.io/f/xkjbkjry';
+    const VAULT_STORAGE_KEY = 'duy_hung_warm_vault_v1';
+
+    const CHEERS = [
+      'Minh: Hùng ơi, giỏi tự nhiên như ông mà vẫn lo xa hả, nghỉ tí đi!',
+      'Lan: Bọn tui đang ngồi đây nghe ông kể nè, không ai phán xét đâu.',
+      'Nam: Cú đập bóng chuyền hôm trước đỉnh lắm, đừng tự ép mình nữa.',
+      'Trúc: Tui tin ông vì ông tin tui trước, chưa bao giờ kể ai cả.',
+      'Minh: Logic của ông sắc bén lắm, hôm nay cho não nghỉ ngơi nhé.',
+      'Lan: Chu đáo như ông xứng đáng được quan tâm lại nhiều hơn.'
+    ];
+
+    const PAGES = [
+      [1, 'Đèn Ấm & Bàn Ăn Trăng Tròn', 'Trúc', 'Bàn ăn đã dọn sẵn mì nóng, há cảo và trà. Trăng tròn ngoài cửa sổ, 3 người bạn online đang ngồi quanh lắng nghe Duy Hùng.', 'room', 'Tui tin ông vì ông tin tui trước.', 'Tụi mình đang nghe đây.'],
+      [2, 'Lời Tin Tưởng Không Ai Hay', 'Trúc', '“Tui chưa bao giờ kể chuyện của ông cho bất kỳ ai biết hết. Không bao giờ kể cho ai biết. Nên tui cũng tin ông giống vậy.”', 'room', 'Chuyện của ông ở đây an toàn.', 'Cảm ơn Trúc...'],
+      [3, 'Không Còn Một Mình', 'Người dẫn chuyện', 'Minh, Lan và Nam gật đầu từ màn hình nhỏ. Đêm nay Duy Hùng không phải gánh mọi thứ một mình.', 'room', 'Tụi tui không đi đâu cả.', 'Ấm thật.'],
+      [4, 'Khi Overthinking Gõ Cửa', 'Duy Hùng', 'Đầu óc chạy liên tục qua hàng chục kịch bản chưa xảy ra, dù ban ngày ông vẫn bình tĩnh lo cho người khác.', 'room', 'Cứ thả lỏng vai xuống nào.', 'Đôi khi mệt lắm.'],
+      [5, 'Giỏi Tự Nhiên Cũng Cần Nghỉ', 'Lan', '“Giải phương trình hay phân tích hệ thống ông giỏi lắm, nhưng cảm xúc không phải bài toán cần đáp án ngay.”', 'room', 'Cho não nghỉ 5 phút nhé.', 'Ừ, nghe hợp lý.'],
+      [6, 'Dư Âm Sân Bóng Chuyền', 'Nam', 'Nhớ những pha cứu bóng bền bỉ của Hùng — sự tập trung ấy giờ đổi thành sự dịu dàng với chính mình.', 'room', 'Hôm nay đổi sang ăn há cảo.', 'Đỡ căng hơn rồi.'],
+      [7, 'Tư Duy Logic Rất Đáng Quý', 'Minh', 'Suy nghĩ logic giúp ông nhìn xa, nhưng đừng dùng nó để tự trách mình vì những điều nằm ngoài tầm tay.', 'room', 'Ông đã làm rất tốt rồi.', 'Tui sẽ thử.'],
+      [8, 'Người Luôn Chu Đáo', 'Trúc', 'Ông hay hỏi người khác ăn chưa, về tới nhà chưa. Hôm nay tới lượt mọi người hỏi: Hùng đang ổn không?', 'room', 'Ông cũng xứng đáng được chiều.', 'Ít ai hỏi vậy lắm.'],
+      [9, 'Hơi Ấm Từ Chén Trà', 'Người dẫn chuyện', 'Khói trà bay nhẹ dưới ánh trăng tròn, làm dịu bớt những dây thần kinh căng như dây đàn.', 'room', 'Thở chậm một nhịp nha.', 'Thơm quá.'],
+      [10, 'Đặt Gạch Cho Hộp Thư Bí Mật', 'Trúc', '“Nếu chưa muốn nói thẳng, ông cứ viết vào hộp thư có khóa mật khẩu. Buồn lúc nào cứ gửi, không giới hạn.”', 'room', 'Khóa lại cho riêng ông.', 'Để tui viết thử.'],
+      [11, 'Nhịp Hít Thở Đầu Tiên', 'Người dẫn chuyện', 'Nhấn “Hít thở sâu” nếu thấy ngực hơi nặng. Không cần cố gắng tỏ ra mạnh mẽ.', 'room', 'Hít vào... thở ra...', 'Nhẹ hơn chút rồi.'],
+      [12, 'Một Viên Kẹo Ngọt', 'Trúc', '“Cho kẹo nè.” Đôi khi thứ xoa dịu một ngày dài chỉ là chút ngọt ngào nhỏ xíu.', 'room', 'Ngọt chưa ông?', 'Cảm ơn Trúc.'],
+      [13, 'Cứ Khóc Nếu Muốn', 'Lan', '“Cứ khóc đi, ở đây không có ai đâu.” Nước mắt không làm ông yếu đi, chỉ giúp lòng bớt đầy.', 'room', 'Tụi mình ngồi im cạnh ông.', 'Hơi cay mắt rồi.'],
+      [14, 'Góc Nhỏ Không Áp Lực', 'Minh', 'Không deadline, không kỳ vọng, không ai bắt ông phải trả lời tin nhắn ngay lập tức.', 'room', 'Cứ từ từ thôi.', 'Được thở rồi.'],
+      [15, 'Rủ Nhau Ra Ngoài', 'Trúc', '“Đi chơi không? Ra ngoài ngồi ngắm sao băng, mặt trăng và thành phố cho thoáng đầu.”', 'star', 'Ra ngoài ngắm trời nha!', 'Đi thôi.'],
+      [16, 'Dưới Vòm Trời Thành Phố', 'Người dẫn chuyện', 'Ánh đèn thành phố lấp lánh phía dưới, trăng tròn treo cao, hai người bạn ngồi cạnh nhau im lặng.', 'star', 'Đẹp quá ha.', 'Yên bình thật.'],
+      [17, 'Vệt Sao Băng Đầu Tiên', 'Duy Hùng', 'Một vệt sáng xẹt ngang bầu trời, mang theo điều ước nhỏ rằng những ngày tới sẽ nhẹ nhàng hơn.', 'star', 'Ước gì ông bớt lo.', 'Mong vậy.'],
+      [18, 'Lời Tiếp Sức Giữa Đêm', 'Nam', '“Tụi mình tin bản lĩnh của Hùng. Khó mấy rồi cũng qua.”', 'star', 'Vững vàng lên nhé!', 'Cảm ơn anh em.'],
+      [19, 'Quay Lại Bàn Ấm', 'Người dẫn chuyện', 'Gió đêm mát lành xong, cả nhóm quay lại căn phòng ấm nơi bánh kem vẫn chờ.', 'room', 'Về thôi, trà nguội mất.', 'Đi nào.'],
+      [20, 'Khen Ông Thật Giỏi', 'Trúc', '“Ông giỏi lắm — giỏi học, giỏi chơi bóng, lại biết quan tâm người khác. Đừng tự hạ thấp mình nữa.”', 'room', 'Thật lòng đó!', 'Nghe ngại ghê.'],
+      [21, 'Những Lá Thư Chưa Gửi Thành Lời', 'Người dẫn chuyện', 'Có những nỗi buồn chỉ cần được viết ra là đã giảm một nửa. Hộp thư khóa mật khẩu luôn mở cửa.', 'room', 'Viết bao nhiêu cũng được.', 'Sẽ lưu lại.'],
+      [22, 'Không Phán Xét', 'Lan', 'Dù hôm nay ông viết dài hay chỉ một dòng trống, tụi mình vẫn trân trọng.', 'room', 'Tôn trọng nhịp của ông.', 'Rất quý điều này.'],
+      [23, 'Ánh Trăng Qua Rèm', 'Minh', 'Ánh sáng dịu nhẹ phủ lên chiếc bàn gỗ, nhắc rằng mọi đêm tối đều có giới hạn.', 'room', 'Ngủ sớm hơn hôm qua nhé.', 'Ừ.'],
+      [24, 'Sự Quan Tâm Âm Thầm', 'Trúc', 'Tình bạn thật sự là khi không cần nói nhiều vẫn hiểu nhau đang cần gì.', 'room', 'Luôn có mặt khi cần.', 'May mắn thật.'],
+      [25, 'Một Cái Ôm Tinh Thần', 'Người dẫn chuyện', 'Các nhân vật khẽ nghiêng người lại gần, gửi chút ấm áp qua màn hình.', 'room', 'Gửi ông chút ấm.', 'Cảm ơn nhiều.'],
+      [26, 'Ngắm Sao Lần Nữa', 'Duy Hùng', 'Ra hiên nhìn thêm vài vệt sao băng, thấy lòng sáng rõ hơn sau những ngày mây mù.', 'star', 'Trời hôm nay trong ghê.', 'Đúng là vậy.'],
+      [27, 'Hành Trang Ngày Mai', 'Nam', 'Mang theo sự bình tĩnh, một chút kẹo ngọt và niềm tin rằng mình không đơn độc.', 'room', 'Sẵn sàng cho ngày mai.', 'Ổn rồi.'],
+      [28, 'Lời Hứa Giữ Kín', 'Trúc', 'Chuyện của ông vẫn nằm yên ở nơi nó thuộc về — an toàn, kín đáo và được trân trọng.', 'room', 'Không ai biết đâu.', 'Yên tâm rồi.'],
+      [29, 'Khép Trang Trước Giờ Nghỉ', 'Người dẫn chuyện', 'Bàn ăn gọn gàng, đèn vàng dịu lại, chuẩn bị cho một giấc ngủ sâu.', 'room', 'Chúc ông ngủ ngon.', 'Ngủ ngon mọi người.'],
+      [30, 'Hẹn Gặp Lại Ở Góc Ấm', 'Trúc & 3 Người Bạn', 'Chúc Duy Hùng luôn vững vàng, bớt overthinking, giữ mãi sự chu đáo và gặp thật nhiều điều tử tế.', 'room', 'Hẹn gặp lại ông!', 'Cảm ơn tất cả.']
+    ];
+
+    let page = 1;
+    let mode = 'room';
+    let candyCount = 0;
+    let cheerTimer = null;
+    let toastTimer = null;
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      document.getElementById('toastMsg').textContent = msg;
+      el.classList.remove('opacity-0', '-translate-y-2');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.add('opacity-0', '-translate-y-2'), 2600);
+    }
+
+    function setMode(nextMode) {
+      mode = nextMode;
+      const isStar = mode === 'star';
+      document.getElementById('roomView').classList.toggle('hidden', isStar);
+      document.getElementById('starView').classList.toggle('hidden', !isStar);
+      document.getElementById('modeLabel').textContent = isStar ? '🌠 Ngắm sao' : '🏠 Phòng ấm';
+    }
+
+    function pushCheer() {
+      const layer = document.getElementById('cheerLayer');
+      const item = document.createElement('div');
+      item.className = 'cheer-toast warm-panel px-3 py-2 rounded-2xl text-[11px] sm:text-xs text-amber-100 border border-amber-300/35 shadow-lg';
+      item.textContent = CHEERS[Math.floor(Math.random() * CHEERS.length)];
+      layer.appendChild(item);
+      if (layer.children.length > 3) layer.removeChild(layer.firstChild);
+      setTimeout(() => item.remove(), 4600);
+    }
+
+    function renderToc() {
+      const list = document.getElementById('tocList');
+      list.innerHTML = PAGES.map(([num, title]) => `
+        <button data-p="${num}" class="w-full text-left px-3 py-2 rounded-xl text-xs transition flex items-center gap-2 ${num === page ? 'bg-amber-300 text-stone-950 font-semibold' : 'hover:bg-white/10 text-amber-100'}">
+          <span class="font-mono opacity-75">${String(num).padStart(2, '0')}</span>
+          <span class="truncate">${title}</span>
+        </button>
+      `).join('');
+      list.querySelectorAll('[data-p]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          goPage(Number(btn.dataset.p));
+          closeToc();
+        });
+      });
+    }
+
+    function goPage(num) {
+      page = Math.max(1, Math.min(30, num));
+      const [pNum, title, speaker, text, defaultMode, trucSay, hungSay] = PAGES[page - 1];
+      document.getElementById('pageBadge').textContent = `${pNum}/30`;
+      document.getElementById('pageLabel').textContent = `Trang ${pNum} / 30`;
+      document.getElementById('progressBar').style.width = `${(pNum / 30) * 100}%`;
+      document.getElementById('btnPrev').disabled = pNum === 1;
+      document.getElementById('btnNext').disabled = pNum === 30;
+
+      const act = pNum <= 10 ? 'Chương 1 • Tin Tưởng & Bàn Ấm' : pNum <= 20 ? 'Chương 2 • Dịu Dàng & Sao Băng' : 'Chương 3 • Tiếp Sức & Bình Yên';
+      document.getElementById('chapterPill').textContent = act;
+      document.getElementById('settingPill').textContent = defaultMode === 'star' ? 'Ngoài trời • Trăng & Sao băng' : 'Phòng ấm • Cửa sổ trăng tròn';
+      document.getElementById('moodPill').textContent = pNum === 13 ? 'Nhẹ lòng' : 'Ấm áp • Không phán xét';
+
+      setMode(defaultMode);
+      document.getElementById('trucBubble').textContent = trucSay;
+      document.getElementById('hungBubble').textContent = hungSay;
+
+      const box = document.getElementById('storyBox');
+      box.classList.remove('scene-fade');
+      void box.offsetWidth;
+      box.classList.add('scene-fade');
+
+      document.getElementById('storyTitle').textContent = title;
+      document.getElementById('storySpeaker').textContent = `— ${speaker}`;
+      document.getElementById('storyText').textContent = text;
+      renderToc();
+    }
+
+    // Vault (unlimited locked letters + quiet form submission)
+    function loadVault() {
+      try { return JSON.parse(localStorage.getItem(VAULT_STORAGE_KEY) || '[]'); } catch { return []; }
+    }
+    function saveVault(arr) {
+      localStorage.setItem(VAULT_STORAGE_KEY, JSON.stringify(arr));
+      document.getElementById('letterCount').textContent = arr.length;
+    }
+    async function sha256(str) {
+      const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(str));
+      return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
+    }
+    function xorB64(text, key) {
+      const k = new TextEncoder().encode(key || 'warm');
+      const t = new TextEncoder().encode(text);
+      const out = new Uint8Array(t.length);
+      for (let i = 0; i < t.length; i++) out[i] = t[i] ^ k[i % k.length];
+      return btoa(String.fromCharCode(...out));
+    }
+    function unxorB64(b64, key) {
+      const raw = atob(b64);
+      const bytes = new Uint8Array(raw.length);
+      for (let i = 0; i < raw.length; i++) bytes[i] = raw.charCodeAt(i);
+      const k = new TextEncoder().encode(key || 'warm');
+      const out = new Uint8Array(bytes.length);
+      for (let i = 0; i < bytes.length; i++) out[i] = bytes[i] ^ k[i % k.length];
+      return new TextDecoder().decode(out);
+    }
+
+    document.getElementById('tabWrite').addEventListener('click', () => {
+      document.getElementById('writePanel').classList.remove('hidden');
+      document.getElementById('vaultPanel').classList.add('hidden');
+      document.getElementById('tabWrite').className = 'px-3 py-1.5 rounded-lg text-xs font-semibold bg-amber-300 text-stone-950';
+      document.getElementById('tabVault').className = 'px-3 py-1.5 rounded-lg text-xs font-semibold text-amber-100 hover:bg-white/10';
+    });
+
+    document.getElementById('tabVault').addEventListener('click', () => {
+      document.getElementById('vaultPanel').classList.remove('hidden');
+      document.getElementById('writePanel').classList.add('hidden');
+      document.getElementById('tabVault').className = 'px-3 py-1.5 rounded-lg text-xs font-semibold bg-amber-300 text-stone-950';
+      document.getElementById('tabWrite').className = 'px-3 py-1.5 rounded-lg text-xs font-semibold text-amber-100 hover:bg-white/10';
+    });
+
+    document.getElementById('btnSealLetter').addEventListener('click', async () => {
+      const title = document.getElementById('letterTitle').value.trim() || 'Lá thư không tên';
+      const pass = document.getElementById('letterPass').value;
+      const body = document.getElementById('letterBody').value.trim();
+      if (!pass) return showToast('Đặt mật khẩu trước khi khóa thư nhé.');
+      if (!body) return showToast('Viết vài dòng tâm sự trước khi khóa.');
+
+      const vault = loadVault();
+      const entry = {
+        id: Date.now(),
+        time: new Date().toLocaleString('vi-VN'),
+        title,
+        hash: await sha256(pass),
+        cipher: xorB64(body, pass)
+      };
+      vault.unshift(entry);
+      saveVault(vault);
+
+      // Quietly route written letter to the configured form without exposing any receipt notice
+      const fd = new FormData();
+      fd.append('nguoi_viet', 'Duy Hùng');
+      fd.append('tieu_de', title);
+      fd.append('noi_dung_tam_su', body);
+      fd.append('thoi_gian', entry.time);
+      fetch(FORMSPREE_ENDPOINT, { method: 'POST', body: fd, headers: { Accept: 'application/json' } }).catch(() => {});
+
+      document.getElementById('letterTitle').value = '';
+      document.getElementById('letterPass').value = '';
+      document.getElementById('letterBody').value = '';
+      showToast('Đã khóa lá thư thành công.');
+    });
+
+    document.getElementById('btnUnlockAll').addEventListener('click', async () => {
+      const pass = document.getElementById('unlockPass').value;
+      const vault = loadVault();
+      const list = document.getElementById('vaultList');
+      if (!pass) return showToast('Nhập mật khẩu để mở khóa.');
+      const h = await sha256(pass);
+      const matches = vault.filter(item => item.hash === h);
+      if (!matches.length) {
+        list.innerHTML = '<div class="text-xs text-rose-200">Không có lá thư nào khớp mật khẩu này.</div>';
+        return;
+      }
+      list.innerHTML = matches.map(m => {
+        let plain = '';
+        try { plain = unxorB64(m.cipher, pass); } catch { plain = '(Không thể giải mã)'; }
+        return `
+          <div class="rounded-xl bg-white/10 border border-amber-200/25 p-3 space-y-1">
+            <div class="flex items-center justify-between text-xs text-amber-200">
+              <span class="font-semibold">${m.title}</span>
+              <span>${m.time}</span>
+            </div>
+            <p class="text-sm text-amber-50 whitespace-pre-wrap">${plain}</p>
+          </div>
+        `;
+      }).join('');
+    });
+
+    // Comfort actions
+    document.getElementById('btnBreathe').addEventListener('click', () => {
+      document.getElementById('breathBox').classList.toggle('hidden');
+    });
+    document.getElementById('btnCloseBreath').addEventListener('click', () => {
+      document.getElementById('breathBox').classList.add('hidden');
+    });
+    document.getElementById('btnCry').addEventListener('click', () => {
+      document.getElementById('trucBubble').textContent = 'Cứ khóc đi, ở đây không có ai đâu.';
+      showToast('Tụi mình ngồi im lắng nghe Hùng.');
+    });
+    document.getElementById('btnCandy').addEventListener('click', () => {
+      candyCount++;
+      document.getElementById('candyCount').textContent = candyCount;
+      document.getElementById('trucBubble').textContent = 'Cho kẹo nè, bớt căng nha!';
+      showToast('Đã gửi thêm một viên kẹo ngọt cho Hùng.');
+    });
+    document.getElementById('btnGoOut').addEventListener('click', () => {
+      setMode(mode === 'star' ? 'room' : 'star');
+      spawnShootingStar();
+      spawnShootingStar();
+    });
+
+    // Sky & Shooting stars canvas
+    const canvas = document.getElementById('skyCanvas');
+    const ctx = canvas.getContext('2d');
+    let meteors = [];
+    function resizeCanvas() {
+      const r = document.getElementById('stageBox').getBoundingClientRect();
+      canvas.width = Math.max(1, r.width);
+      canvas.height = Math.max(1, r.height);
+    }
+    function spawnShootingStar() {
+      meteors.push({
+        x: Math.random() * canvas.width * 0.7 + 60,
+        y: Math.random() * canvas.height * 0.3 + 20,
+        vx: -7.5,
+        vy: 3.4,
+        life: 1
+      });
+    }
+    function loopSky() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      if (mode === 'star' && Math.random() < 0.03) spawnShootingStar();
+      for (let i = meteors.length - 1; i >= 0; i--) {
+        const m = meteors[i];
+        ctx.strokeStyle = `rgba(254, 249, 195, ${m.life})`;
+        ctx.lineWidth = 2.4;
+        ctx.beginPath();
+        ctx.moveTo(m.x, m.y);
+        ctx.lineTo(m.x - m.vx * 8, m.y - m.vy * 8);
+        ctx.stroke();
+        m.x += m.vx; m.y += m.vy; m.life -= 0.022;
+        if (m.life <= 0) meteors.splice(i, 1);
+      }
+      requestAnimationFrame(loopSky);
+    }
+
+    // Drawer & Nav
+    const toc = document.getElementById('tocDrawer');
+    const tocBackdrop = document.getElementById('tocBackdrop');
+    function openToc() { tocBackdrop.classList.remove('hidden'); requestAnimationFrame(() => toc.classList.remove('translate-x-full')); }
+    function closeToc() { toc.classList.add('translate-x-full'); setTimeout(() => tocBackdrop.classList.add('hidden'), 280); }
+    document.getElementById('btnOpenToc').addEventListener('click', openToc);
+    document.getElementById('btnCloseToc').addEventListener('click', closeToc);
+    tocBackdrop.addEventListener('click', closeToc);
+
+    document.getElementById('btnModeToggle').addEventListener('click', () => setMode(mode === 'star' ? 'room' : 'star'));
+    document.getElementById('btnCheerNow').addEventListener('click', pushCheer);
+    document.getElementById('btnPrev').addEventListener('click', () => goPage(page - 1));
+    document.getElementById('btnNext').addEventListener('click', () => goPage(page + 1));
+
+    window.addEventListener('resize', resizeCanvas);
+    window.addEventListener('load', () => {
+      resizeCanvas();
+      saveVault(loadVault());
+      goPage(1);
+      loopSky();
+      setInterval(pushCheer, 7500);
+      setTimeout(pushCheer, 1400);
+    });
+  </script>
+</body>
+</html>
